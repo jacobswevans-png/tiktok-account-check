@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="Look up public TikTok profile information and review account availability.">
+  <title>TikTok Account Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="TikTok Account Checker home"><span class="brand-mark">♪</span><span>ACCOUNT<span class="brand-light">CHECK</span></span></a>
+    <span class="top-tag"><span class="live-dot"></span> PUBLIC PROFILE LOOKUP</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> TIKTOK PROFILE INTELLIGENCE</div>
+      <h1>Is the account<br><span class="gradient-text">still there?</span></h1>
+      <p class="intro">Enter a TikTok username to look up its public profile and check what can be verified about its availability.</p>
+      <form id="lookup-form" class="search-panel">
+        <label for="username">TIKTOK USERNAME</label>
+        <div class="input-row"><span class="at-sign">@</span><input id="username" name="username" type="text" placeholder="Enter username" autocomplete="off" maxlength="24" required><button id="check-button" type="submit"><span>Check account</span><span aria-hidden="true">↗</span></button></div>
+        <p class="input-hint">Enter the username only — with or without @.</p>
+      </form>
+      <div id="result" class="result-card" aria-live="polite" hidden>
+        <div class="result-top"><span id="result-kicker">LOOKUP RESULT</span><span id="result-chip" class="status-chip">WAITING</span></div>
+        <div class="result-main"><div id="avatar" class="avatar">♪</div><div class="profile-heading"><h2 id="display-name">Profile lookup</h2><p id="handle">@username</p></div></div>
+        <h3 id="status-title">Checking account…</h3>
+        <p id="status-copy" class="status-copy"></p>
+        <div id="profile-details" class="details-grid" hidden>
+          <div><span>FOLLOWERS</span><strong id="followers">—</strong></div>
+          <div><span>FOLLOWING</span><strong id="following">—</strong></div>
+          <div><span>LIKES</span><strong id="likes">—</strong></div>
+          <div><span>VIDEOS</span><strong id="videos">—</strong></div>
+        </div>
+        <p id="bio" class="bio" hidden></p>
+        <a id="profile-link" class="profile-link" href="#" target="_blank" rel="noopener noreferrer">Open TikTok profile ↗</a>
+      </div>
+      <div class="trust-note"><span class="shield">◇</span><p><strong>Honest results, no guesswork.</strong> TikTok does not provide a public ban-status checker. A missing or inaccessible profile does not prove an account is banned, and this tool cannot tell whether someone has blocked you.</p></div>
+    </section>
+    <section class="how">
+      <div class="section-heading"><span>HOW IT WORKS</span><h2>Know what the result means.</h2></div>
+      <div class="meaning-grid">
+        <article><span class="meaning-icon green">✓</span><h3>Profile found</h3><p>The public profile can be reached. This is not evidence that the account has blocked you.</p></article>
+        <article><span class="meaning-icon red">!</span><h3>Ban confirmed</h3><p>Only an official TikTok notice or reliable account-owner confirmation can establish a ban.</p></article>
+        <article><span class="meaning-icon amber">?</span><h3>Unable to verify</h3><p>Privacy settings, network restrictions or TikTok's access controls may prevent a lookup.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>ACCOUNT CHECK</span><span>Independent tool · Not affiliated with TikTok</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
