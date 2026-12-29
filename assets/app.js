@@ -7,10 +7,10 @@ const number=value=>{const n=Number(value||0);return n.toLocaleString("en-GB");}
 function showResult(kind,title,copy,username){
   result.hidden=false;
   $("result-chip").className="status-chip "+kind;
-  $("result-chip").textContent=kind==="good"?"PROFILE FOUND":kind==="bad"?"OFFICIAL BAN NOTICE":"UNCONFIRMED";
+  $("result-chip").textContent=kind==="good"?"PROFILE FOUND":kind==="private"?"PRIVATE ACCOUNT":kind==="bad"?"OFFICIAL BAN NOTICE":"UNCONFIRMED";
   $("display-name").textContent=title==="Profile lookup"?"@"+username:title;
   $("handle").textContent="@"+username;
-  $("status-title").textContent=kind==="good"?"This account is not banned":kind==="bad"?"This account is banned":"Unable to verify account status";
+  $("status-title").textContent=kind==="good"?"Public profile found":kind==="private"?"Private account":kind==="bad"?"This account is banned":"Unable to verify account status";
   $("status-copy").textContent=copy;
 }
 form.addEventListener("submit",async event=>{
@@ -36,14 +36,21 @@ form.addEventListener("submit",async event=>{
       $("display-name").textContent=user.nickname||user.uniqueId;
       $("handle").textContent="@"+user.uniqueId;
       if(user.avatarLarger){$("avatar").innerHTML="";const img=document.createElement("img");img.src=user.avatarLarger;img.alt="Profile picture";$("avatar").appendChild(img);}
-      const stats=info.stats||{};
-      $("followers").textContent=number(stats.followerCount);
-      $("following").textContent=number(stats.followingCount);
-      $("likes").textContent=number(stats.heartCount);
-      $("videos").textContent=number(stats.videoCount);
-      $("profile-details").hidden=false;
-      if(user.signature){$("bio").textContent=user.signature;$("bio").hidden=false;}
-      showResult("good",user.nickname||user.uniqueId,"The public profile was returned by TikTok. This means the profile is currently reachable; it does not prove whether another person has blocked you.",username);
+      const isPrivate=user.privateAccount===true||user.isPrivate===true;
+      if(isPrivate){
+        $("profile-details").hidden=true;
+        $("bio").hidden=true;
+        showResult("private",user.nickname||user.uniqueId,"TikTok identifies this as a private account. The checker can confirm the profile is reachable, but it cannot access private videos, restricted follower lists, or other private information.",username);
+      }else{
+        const stats=info.stats||{};
+        $("followers").textContent=number(stats.followerCount);
+        $("following").textContent=number(stats.followingCount);
+        $("likes").textContent=number(stats.heartCount);
+        $("videos").textContent=number(stats.videoCount);
+        $("profile-details").hidden=false;
+        if(user.signature){$("bio").textContent=user.signature;$("bio").hidden=false;}
+        showResult("good",user.nickname||user.uniqueId,"The public profile was returned by TikTok. This means the profile is currently reachable; it does not prove whether another person has blocked you.",username);
+      }
     }else{
       showResult("warn","Profile not confirmed","TikTok did not return a public profile. This does not prove the account is banned: it may be unavailable, restricted, renamed, deleted, or blocked from public lookup.",username);
     }
